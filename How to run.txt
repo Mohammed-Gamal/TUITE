@@ -1,0 +1,3 @@
+
+	$ cargo run --bin tuite-tui	
+	$ cargo run --bin tuite-gui

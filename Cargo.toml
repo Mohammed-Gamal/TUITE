@@ -1,0 +1,31 @@
+[package]
+name = "TUITE"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "tuite"
+path = "src/lib.rs"
+
+[[bin]]
+name = "tuite-tui"
+path = "src/main.rs"
+
+[[bin]]
+name = "tuite-gui"
+path = "src/bin/gui.rs"
+
+[dependencies]
+anyhow = "1.0"
+clap = { version = "4.5", features = ["derive"] }
+crossterm = "0.27"
+ratatui = { version = "0.27", default-features = false, features = ["crossterm"] }
+ropey = "1.6"
+arboard = "3"
+eframe = { version = "0.27", default-features = true }
+egui = "0.27"
+rfd = "0.14"
+rayon = { version = "1.10", optional = true }
+
+[features]
+parallel-search = ["rayon"]
